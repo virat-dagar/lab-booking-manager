@@ -1,0 +1,235 @@
+/* Smart Campus Resource & Lab Booking - styles */
+
+:root {
+  --navy: #14213d;
+  --teal: #1a9e8f;
+  --teal-dark: #13786c;
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --ok: #15803d;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  --info: #1d4ed8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  padding: 16px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.topbar h1 { font-size: 20px; margin: 0; font-weight: 600; }
+.subtitle { font-size: 12px; opacity: 0.7; }
+
+.userpicker { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.userpicker select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  max-width: 260px;
+}
+.role-badge {
+  background: var(--teal);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- tabs ---------- */
+.tabs {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  display: flex;
+  gap: 4px;
+}
+.tab {
+  background: none;
+  border: none;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+.tab.active { color: var(--navy); border-bottom-color: var(--teal); font-weight: 600; }
+.tab:hover { color: var(--navy); }
+
+main { padding: 24px 28px 48px; max-width: 1200px; margin: 0 auto; }
+.view { display: none; }
+.view.active { display: block; }
+h2 { font-size: 18px; color: var(--navy); margin: 0 0 14px; }
+
+/* ---------- resource cards ---------- */
+.book-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .book-layout { grid-template-columns: 1fr; }
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.resource-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.resource-card:hover { box-shadow: 0 4px 14px rgba(20, 33, 61, 0.08); }
+.resource-card.selected { border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal); }
+.resource-card .code { font-weight: 700; color: var(--navy); font-size: 13px; letter-spacing: 0.4px; }
+.resource-card .name { font-size: 15px; margin: 2px 0 8px; }
+.resource-card .meta { font-size: 12px; color: var(--muted); }
+
+/* ---------- detail panel ---------- */
+.detail {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  position: sticky;
+  top: 16px;
+}
+.detail h3 { margin: 0 0 4px; color: var(--navy); font-size: 18px; }
+.detail .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+.detail h4 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  margin: 18px 0 8px;
+}
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 13px; }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; font-weight: 500; }
+
+.slots { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+.slots li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.slots li:last-child { border-bottom: none; }
+
+/* ---------- form ---------- */
+form.booking-form { display: grid; gap: 10px; margin-top: 4px; }
+form.booking-form label { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+form.booking-form input,
+form.booking-form textarea {
+  padding: 9px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+form.booking-form input:focus,
+form.booking-form textarea:focus { outline: 2px solid var(--teal); border-color: transparent; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ---------- buttons ---------- */
+button.primary, button.secondary, button.danger, button.approve, button.reject {
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+}
+button.primary { background: var(--teal); color: #fff; }
+button.primary:hover { background: var(--teal-dark); }
+button.secondary { background: #e5e7eb; color: var(--text); }
+button.danger { background: #fee2e2; color: var(--bad); }
+button.danger:hover { background: #fecaca; }
+button.approve { background: #dcfce7; color: var(--ok); }
+button.approve:hover { background: #bbf7d0; }
+button.reject { background: #fee2e2; color: var(--bad); }
+button.reject:hover { background: #fecaca; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.badge.pending  { background: #fef3c7; color: var(--warn); }
+.badge.approved { background: #dcfce7; color: var(--ok); }
+.badge.rejected { background: #fee2e2; color: var(--bad); }
+.badge.cancelled{ background: #e5e7eb; color: var(--muted); }
+.badge.completed{ background: #dbeafe; color: var(--info); }
+.badge.auto     { background: #ecfeff; color: var(--teal-dark); }
+
+/* ---------- tables and lists ---------- */
+.table-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: #f9fafb; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+tr:last-child td { border-bottom: none; }
+
+.approvals-list { display: grid; gap: 12px; }
+.approval-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.approval-card .title { font-weight: 600; color: var(--navy); }
+.approval-card .detail-line { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.approval-card .actions { display: flex; gap: 8px; }
+
+/* ---------- role visibility and toolbar ---------- */
+.hidden { display: none !important; }
+.toolbar { margin-bottom: 12px; }
+.toolbar label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.toolbar select { padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
+
+/* ---------- messages ---------- */
+.message { font-size: 14px; margin-bottom: 12px; min-height: 0; }
+.message.ok  { color: var(--ok);  background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px 12px; border-radius: 6px; }
+.message.err { color: var(--bad); background: #fef2f2; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 6px; }
+
+.muted { color: var(--muted); font-size: 14px; }
+.empty { text-align: center; color: var(--muted); padding: 28px; font-size: 14px; }

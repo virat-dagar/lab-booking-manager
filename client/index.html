@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Resource & Lab Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Smart Campus Resource &amp; Lab Booking</h1>
+      <span class="subtitle">K.R. Mangalam University · DBMS Capstone</span>
+    </div>
+    <div class="userpicker">
+      <label for="user-select">Signed in as</label>
+      <select id="user-select"></select>
+      <span id="user-role" class="role-badge"></span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="book">Book a resource</button>
+    <button class="tab" data-tab="mine">My bookings</button>
+    <button class="tab staff-only hidden" data-tab="approvals">Approvals</button>
+    <button class="tab staff-only hidden" data-tab="all">All bookings</button>
+  </nav>
+
+  <main>
+
+    <!-- ============ BOOK A RESOURCE ============ -->
+    <section id="view-book" class="view active">
+      <div class="book-layout">
+        <div>
+          <h2>Resources</h2>
+          <div id="resource-grid" class="resource-grid"></div>
+        </div>
+
+        <aside id="detail" class="detail">
+          <p class="muted">Select a resource to see its details, busy times and the booking form.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ MY BOOKINGS ============ -->
+    <section id="view-mine" class="view">
+      <h2>My bookings</h2>
+      <div id="mine-message" class="message"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Purpose</th>
+              <th>Resource(s)</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="mine-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ APPROVALS ============ -->
+    <section id="view-approvals" class="view">
+      <h2>Pending approvals</h2>
+      <p class="muted">Coordinators and admins decide requests here. Students will see a refusal from the database.</p>
+      <div id="approvals-message" class="message"></div>
+      <div id="approvals-list" class="approvals-list"></div>
+    </section>
+
+    <!-- ============ ALL BOOKINGS (staff) ============ -->
+    <section id="view-all" class="view">
+      <h2>All bookings</h2>
+      <p class="muted">Who has booked each resource, and when. Coordinators and admins can cancel any pending or
+        approved booking here, which also revokes its approval.</p>
+      <div class="toolbar">
+        <label>Resource
+          <select id="all-resource-filter">
+            <option value="">All resources</option>
+          </select>
+        </label>
+      </div>
+      <div id="all-message" class="message"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Booked by</th>
+              <th>Resource</th>
+              <th>Purpose</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="all-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
